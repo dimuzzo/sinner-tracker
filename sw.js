@@ -1,63 +1,75 @@
-const CACHE_NAME = 'sinner-tracker-v11';
-const RUNTIME_CACHE = 'sinner-tracker-runtime-v11';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './css/style.css',
-  './scripts/script.js',
-  './data/data.json',
-  './manifest.json',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/social-cover.png'
+const CACHE_NAME = 'sinner-tracker-v12';
+const RUNTIME_CACHE = 'sinner-tracker-runtime-v12';
+const DATA_URL = './data/data.json';
+
+const ASSETS_TO_CACHE = [
+    './',
+    './index.html',
+    './css/style.css',
+    './scripts/script.js',
+    './manifest.json',
+    './assets/icon-192.png',
+    './assets/icon-512.png',
+    './assets/social-cover.png',
+    DATA_URL
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+    self.skipWaiting();
+    event.waitUntil(
+        caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
+    );
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => ![CACHE_NAME, RUNTIME_CACHE].includes(key)).map(key => caches.delete(key))
-    )).then(() => self.clients.claim())
-  );
+    event.waitUntil(
+        caches.keys().then(keys => Promise.all(
+            keys
+                .filter(key => key !== CACHE_NAME && key !== RUNTIME_CACHE)
+                .map(key => caches.delete(key))
+        )).then(() => self.clients.claim())
+    );
 });
 
-function isSameOrigin(request) {
-  return new URL(request.url).origin === self.location.origin;
-}
-
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+    if (event.request.method !== 'GET') return;
 
-  event.respondWith((async () => {
     const url = new URL(event.request.url);
-    const isData = isSameOrigin(event.request) && url.pathname.endsWith('/data.json');
+    if (!url.protocol.startsWith('http')) return;
+    if (url.origin !== self.location.origin) return;
 
-    try {
-      const response = await fetch(event.request);
-      if (response && (response.ok || response.type === 'opaque') && event.request.url.startsWith('http')) {
-        const cache = await caches.open(RUNTIME_CACHE);
-        const cleanRequest = isData ? new Request(url.pathname) : event.request;
-        cache.put(cleanRequest, response.clone()).catch(() => {});
-      }
-      return response;
-    } catch (error) {
-      const cache = await caches.open(RUNTIME_CACHE);
-      if (isData) {
-        const cachedData = await cache.match(new Request(url.pathname));
-        if (cachedData) return cachedData;
-      }
-      const cached = await caches.match(event.request);
-      if (cached) return cached;
-      const fallback = await caches.match('./index.html');
-      if (fallback && event.request.mode === 'navigate') return fallback;
-      throw error;
+    const isDataRequest = url.pathname.endsWith('/data/data.json') || url.pathname === '/data/data.json';
+
+    if (isDataRequest) {
+        event.respondWith(
+            fetch(event.request)
+                .then(response => {
+                    if (response.ok) {
+                        const clone = response.clone();
+                        caches.open(RUNTIME_CACHE).then(cache => cache.put(DATA_URL, clone));
+                    }
+                    return response;
+                })
+                .catch(() => caches.open(RUNTIME_CACHE)
+                    .then(cache => cache.match(DATA_URL))
+                    .then(hit => hit || caches.match(DATA_URL))
+                )
+        );
+        return;
     }
-  })());
+
+    event.respondWith(
+        caches.match(event.request).then(cached => {
+            const networkFetch = fetch(event.request)
+                .then(response => {
+                    if (response.ok) {
+                        const clone = response.clone();
+                        caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, clone));
+                    }
+                    return response;
+                })
+                .catch(() => cached || caches.match('./index.html'));
+            return cached || networkFetch;
+        })
+    );
 });

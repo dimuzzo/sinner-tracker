@@ -1,16 +1,25 @@
 {
-  "name": "Sinner Tracker - The Fox Dashboard",
-  "short_name": "Sinner Tracker",
-  "description": "Jannik Sinner ATP ranking, stats, trophies, rivalries and tournament roadmap.",
-  "start_url": "./",
+  "name": "Sinner Tracker | The Fox Dashboard",
+  "short_name": "SinnerTracker",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#080d17",
+  "background_color": "#05080f",
   "theme_color": "#f97316",
-  "categories": ["sports", "entertainment"],
+  "orientation": "portrait-primary",
+  "description": "Dashboard non ufficiale ATP di Jannik Sinner: ranking, punti, infortunio, trofei, rivalita e calendario.",
   "icons": [
-    {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

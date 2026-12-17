@@ -1,396 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f97316">
-    <meta name="description" content="The unofficial Jannik Sinner tracker: ranking, form, points, trophies, rivalries and tournament roadmap.">
-    <meta property="og:title" content="Sinner Tracker — The Fox Dashboard">
-    <meta property="og:description" content="ATP ranking, points, form, trophies and tournament roadmap for Jannik Sinner.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#05080f">
+    <meta name="description" content="Sinner Tracker: dashboard non ufficiale di Jannik Sinner con ranking ATP, punti, forma, infortuni, trofei, rivalita e calendario.">
+    <meta property="og:title" content="Sinner Tracker | The Fox Dashboard">
+    <meta property="og:description" content="Ranking ATP, punti, stato fisico, forma, trofei e calendario tornei di Jannik Sinner.">
     <meta property="og:image" content="assets/social-cover.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="assets/social-cover.png">
-    <title>Sinner Tracker - The Fox Dashboard</title>
+    <title>Sinner Tracker | The Fox Dashboard</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Saira+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="assets/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
-                    colors: {
-                        'fox-orange': '#f97316',
-                        'fox-green': '#22c55e',
-                        'fox-blue': '#2563eb',
-                        'fox-black': '#0d0d0d',
-                        'dark-bg': '#080d17',
-                        'dark-card': '#111827'
-                    }
-                }
-            }
-        };
-    </script>
 </head>
-<body class="bg-slate-100 dark:bg-dark-bg text-slate-900 dark:text-slate-100 min-h-screen">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<body>
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content" data-i18n="skipToContent">Vai al contenuto</a>
 
-    <header class="site-header glass sticky top-0 z-50 bg-fox-black/95 border-b border-white/[0.06]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-            <div class="flex items-center justify-between gap-4">
-                <a href="#top" class="brand flex items-center gap-2.5" aria-label="Sinner Tracker home">
-                    <img src="assets/icon-192.png" alt="" class="w-8 h-8 rounded-lg" width="32" height="32">
-                    <span class="brand-name hidden sm:inline">Sinner Tracker</span>
-                    <span class="brand-name sm:hidden">Sinner Tracker</span>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <div class="header-top">
+                <a href="#top" class="brand" aria-label="Sinner Tracker home">
+                    <div class="brand-avatar-wrap">
+                        <img src="assets/icon-192.png" alt="Jannik Sinner" class="brand-avatar" width="38" height="38">
+                    </div>
+                    <div class="brand-copy">
+                        <span class="brand-name">SINNER <span class="brand-accent">TRACKER</span></span>
+                        <span class="brand-tag">THE FOX TELEMETRY</span>
+                    </div>
                 </a>
 
-                <div class="header-tools">
-                    <div class="header-actions flex items-center gap-2">
-                        <button id="install-btn" class="install-btn hidden" type="button">📱 <span data-i18n="installApp">Install App</span></button>
-                        <button id="dark-mode-btn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-                        <button id="lang-btn" class="lang-btn" type="button" aria-label="Switch language">IT</button>
-                    </div>
-                    <div class="header-meta-row">
-                        <span id="network-status" class="header-meta-chip online" role="status">
+                <div class="header-controls">
+                    <div class="meta-strip">
+                        <span id="network-status" class="status-chip online" role="status">
                             <span class="status-dot" aria-hidden="true"></span>
                             <span id="network-status-text">Online</span>
                         </span>
-                        <span id="last-updated-header" class="header-meta-chip last-updated">Last updated —</span>
+                        <span id="last-updated-header" class="meta-updated">In attesa...</span>
+                    </div>
+
+                    <div class="action-strip">
+                        <button id="injury-toggle-btn" class="ctrl-btn ctrl-injury" type="button" aria-pressed="true" title="Toggle injury view">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            <span id="injury-toggle-label">Recupero: ON</span>
+                        </button>
+                        <button id="install-btn" class="ctrl-btn ctrl-install hidden" type="button">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+                            <span data-i18n="installApp">Installa</span>
+                        </button>
+                        <button id="dark-mode-btn" class="ctrl-icon-btn" type="button" aria-label="Cambia tema" title="Cambia tema">
+                            <svg id="theme-icon-sun" class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                            <svg id="theme-icon-moon" class="ico hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                        </button>
+                        <button id="lang-btn" class="ctrl-lang-btn" type="button" aria-label="Switch language">EN</button>
                     </div>
                 </div>
             </div>
-            <nav id="section-nav" class="section-nav" aria-label="Dashboard sections">
-                <a href="#overview" data-i18n="navOverview">Overview</a>
-                <a href="#performance" data-i18n="navPerformance">Performance</a>
-                <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
-                <a href="#history" data-i18n="navHistory">History</a>
-                <a href="#trophies" data-i18n="navTrophies">Trophies</a>
-                <a href="#rivalries" data-i18n="navRivalries">H2H</a>
-                <a href="#tournaments" data-i18n="navTournaments">Tournaments</a>
+
+            <nav id="section-nav" class="section-nav" aria-label="Sezioni dashboard">
+                <a href="#overview" data-nav="overview" data-i18n="navOverview">Overview</a>
+                <a href="#injury" data-nav="injury" id="nav-injury-link" data-i18n="navInjury">Infortunio</a>
+                <a href="#performance" data-nav="performance" data-i18n="navPerformance">Prestazioni</a>
+                <a href="#roadmap" data-nav="roadmap" data-i18n="navRoadmap">Calendario</a>
+                <a href="#history" data-nav="history" data-i18n="navHistory">Storico</a>
+                <a href="#trophies" data-nav="trophies" data-i18n="navTrophies">Trofei</a>
+                <a href="#rivalries" data-nav="rivalries" data-i18n="navRivalries">H2H</a>
+                <a href="#tournaments" data-nav="tournaments" data-i18n="navTournaments">Tornei</a>
             </nav>
         </div>
     </header>
 
-    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10 space-y-10 md:space-y-14">
-        <section id="top" class="hero-wrap" aria-labelledby="hero-title">
-            <div id="hero-banner" class="hero-banner shadow-2xl">
-                <div class="hero-overlay" aria-hidden="true"></div>
-                <div class="hero-glow hero-glow-orange" aria-hidden="true"></div>
-                <div class="hero-glow hero-glow-blue" aria-hidden="true"></div>
-                <div class="hero-content relative z-10">
+    <main id="main-content" class="shell main-stack">
+        <!-- HERO BANNER -->
+        <section id="top" class="hero-section" aria-labelledby="hero-title">
+            <div id="hero-banner" class="hero-banner">
+                <div class="hero-media" aria-hidden="true"></div>
+                <div class="hero-scrim" aria-hidden="true"></div>
+                <div class="hero-glow-blue" aria-hidden="true"></div>
+                <div class="hero-glow-orange" aria-hidden="true"></div>
+
+                <div class="hero-content">
                     <div class="hero-copy">
-                        <div class="hero-kicker-row">
-                            <span id="hero-rank-badge" class="hero-badge">#1 ATP</span>
-                            <span id="hero-live-badge" class="hero-badge live hidden"><span class="live-dot"></span><span data-i18n="liveNow">Live Now</span></span>
-                            <span id="hero-streak-badge" class="hero-badge streak hidden">🔥 <span id="hero-streak-count">0</span> <span data-i18n="winStreak">Win Streak</span></span>
+                        <div class="hero-badge-row">
+                            <span id="hero-rank-badge" class="badge badge-atp">
+                                <span class="badge-live-bar"></span>
+                                #1 ATP
+                            </span>
+                            <span id="hero-live-badge" class="badge badge-live hidden">
+                                <span class="pulse-dot"></span>
+                                <span data-i18n="liveNow">In Diretta</span>
+                            </span>
+                            <span id="hero-streak-badge" class="badge badge-streak hidden">
+                                <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.2-3 6.2-3 10a3 3 0 006 0c0-1.5-.6-2.7-1-3.5 2.5 1.3 4 3.8 4 6.5a6 6 0 11-12 0c0-4.2 3.2-7.8 6-13z"/></svg>
+                                <span id="hero-streak-count">0</span>
+                                <span data-i18n="winStreak">Striscia vittorie</span>
+                            </span>
+                            <span id="hero-injury-badge" class="badge badge-injury hidden">
+                                <span class="pulse-dot amber"></span>
+                                <span data-i18n="injuryBadge">In recupero</span>
+                            </span>
                         </div>
-                        <p class="hero-eyebrow" data-i18n="heroEyebrow">The Fox Dashboard</p>
-                        <h1 id="hero-title" class="hero-title">Jannik Sinner</h1>
-                        <p id="hero-subtitle" class="hero-subtitle">World No. 1 · Italian tennis player</p>
-                        <div class="hero-form-row">
-                            <span class="label-xs" data-i18n="recentForm">Recent Form</span>
-                            <div id="recent-form-display" class="form-dots" aria-label="Recent form"></div>
+
+                        <p class="hero-eyebrow" data-i18n="heroEyebrow">ATP Tour · The Fox Dashboard</p>
+                        <h1 id="hero-title" class="hero-title">Jannik<br><span class="hero-title-accent">Sinner</span></h1>
+                        <p id="hero-subtitle" class="hero-subtitle">N. 2 al mondo · Tennista italiano</p>
+
+                        <div class="hero-form-bar">
+                            <span class="micro-label" data-i18n="recentForm">Forma Recente</span>
+                            <div id="recent-form-display" class="form-dots" aria-label="Forma recente"></div>
                         </div>
-                        <div class="hero-actions mt-5">
-                            <a href="#history" class="hero-action primary" data-i18n="viewMatches">View Matches</a>
-                            <button id="share-btn" class="hero-action ghost" type="button">📸 <span data-i18n="shareBanner">Share</span></button>
+
+                        <div class="hero-cta-row">
+                            <a href="#history" class="btn btn-primary">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                                <span data-i18n="viewMatches">Vedi Partite</span>
+                            </a>
+                            <button id="share-btn" class="btn btn-ghost" type="button">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                                <span data-i18n="shareBanner">Condividi</span>
+                            </button>
                         </div>
                     </div>
 
-                    <aside class="next-match-card" aria-label="Next match or event">
-                        <div class="next-match-top">
-                            <span id="next-context-label" class="label-xs">Next Match</span>
-                            <span id="next-round-display" class="mini-badge">—</span>
-                        </div>
-                        <p id="next-tournament-display" class="next-event-name">Loading…</p>
-                        <p id="next-opponent-display" class="next-opponent">vs TBD</p>
-                        <div class="next-time-grid">
-                            <div>
-                                <span class="label-xs" data-i18n="localTime">Local</span>
-                                <strong id="next-date-local">—</strong>
+                    <aside id="hero-side-card" class="hero-panel" aria-label="Prossimo evento o stato fisico">
+                        <!-- Normal Match / Event View -->
+                        <div id="panel-match-mode">
+                            <div class="hero-panel-top">
+                                <span id="next-context-label" class="micro-label">Prossimo Evento</span>
+                                <span id="next-round-display" class="round-chip">TBD</span>
                             </div>
-                            <div>
-                                <span class="label-xs" data-i18n="yourTime">Your Time</span>
-                                <strong id="next-date-user">—</strong>
+                            <p id="next-tournament-display" class="panel-title">Caricamento...</p>
+                            <p id="next-opponent-display" class="panel-sub">vs TBD</p>
+
+                            <div class="panel-time-grid">
+                                <div>
+                                    <span class="micro-label" data-i18n="localTime">Orario Locale</span>
+                                    <strong id="next-date-local" class="mono">TBD</strong>
+                                </div>
+                                <div>
+                                    <span class="micro-label" data-i18n="yourTime">Tuo Orario</span>
+                                    <strong id="next-date-user" class="mono">TBD</strong>
+                                </div>
                             </div>
+
+                            <p id="next-date-day" class="panel-day">TBD</p>
+                            <div class="panel-countdown-box">
+                                <span id="next-countdown" class="mono">In attesa</span>
+                            </div>
+                            <p id="next-source-note" class="panel-note">Calendario tornei</p>
                         </div>
-                        <p id="next-date-day" class="next-date-day">—</p>
-                        <p id="next-countdown" class="next-countdown">—</p>
-                        <p id="next-source-note" class="next-source-note">—</p>
+
+                        <!-- Injury / Recovery View -->
+                        <div id="panel-injury-mode" class="hidden">
+                            <div class="hero-panel-top">
+                                <span class="micro-label injury-text" data-i18n="injuryPanelKicker">Stato Fisico</span>
+                                <span class="round-chip chip-injury" data-i18n="injuryOutChip">STOP MEDICO</span>
+                            </div>
+                            <p id="hero-injury-title" class="panel-title panel-title-sm">Intervento alla bandelletta ileotibiale</p>
+                            <p id="hero-injury-sub" class="panel-sub">Recupero post-operatorio in corso</p>
+
+                            <div class="panel-time-grid">
+                                <div>
+                                    <span class="micro-label" data-i18n="injuryReturnLabel">Rientro Stimato</span>
+                                    <strong id="hero-injury-return" class="panel-strong-sm">Da definire</strong>
+                                </div>
+                                <div>
+                                    <span class="micro-label" data-i18n="injurySkippedLabel">Tornei Saltati</span>
+                                    <strong id="hero-injury-skipped" class="mono panel-strong-amber">0</strong>
+                                </div>
+                            </div>
+
+                            <a href="#injury" class="panel-cta-link">
+                                <span data-i18n="injuryViewDetail">Apri scheda recupero</span>
+                                <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                            </a>
+                        </div>
                     </aside>
                 </div>
             </div>
         </section>
 
+        <!-- SEASON OVERVIEW -->
         <section id="overview" class="scroll-anchor" aria-labelledby="overview-title">
-            <div class="section-header">
-                <h2 id="overview-title" data-i18n="overviewTitle">Season Overview</h2>
-                <span id="freshness-label" class="section-sub">—</span>
-            </div>
-            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-                <div class="card glass stat-card accent-orange card-hover">
-                    <p class="label-xs text-muted" data-i18n="rankingTitle">ATP Ranking</p>
-                    <p id="ranking-display" class="stat-value mt-2">#1</p>
-                    <span class="bg-icon" aria-hidden="true">👑</span>
-                </div>
-                <div class="card glass stat-card accent-yellow card-hover">
-                    <p class="label-xs text-muted" data-i18n="titlesYTD">Titles YTD</p>
-                    <p id="titles-ytd-display" class="stat-value mt-2 text-yellow-500 dark:text-yellow-400">0</p>
-                    <span class="bg-icon" aria-hidden="true">🥇</span>
-                </div>
-                <div class="card glass stat-card accent-green card-hover">
-                    <p class="label-xs text-muted" data-i18n="winLossTitle">Win / Loss</p>
-                    <p id="win-loss-display" class="stat-value mt-2">0–0</p>
-                    <span class="bg-icon" aria-hidden="true">✅</span>
-                </div>
-                <div class="card glass stat-card accent-slate card-hover">
-                    <p class="label-xs text-muted" data-i18n="pointsTitle">ATP Points</p>
-                    <p id="total-points-display" class="stat-value mt-2">0</p>
-                    <span class="bg-icon" aria-hidden="true">📊</span>
-                </div>
-                <div class="card glass stat-card accent-blue card-hover">
-                    <p class="label-xs text-muted" data-i18n="streakTitle">Current Streak</p>
-                    <p id="current-streak-display" class="stat-value mt-2">0</p>
-                    <span class="bg-icon" aria-hidden="true">🔥</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="golden-banner glass" aria-label="Career Golden Masters">
-            <div class="golden-inner">
-                <div class="golden-mark" aria-hidden="true">👑</div>
+            <div class="section-head">
                 <div>
+                    <p class="section-kicker">ATP Tour 2026</p>
+                    <h2 id="overview-title" data-i18n="overviewTitle">Panoramica Stagione</h2>
+                </div>
+                <span id="freshness-label" class="section-meta">In attesa...</span>
+            </div>
+
+            <div class="kpi-grid">
+                <article class="kpi-card kpi-orange">
+                    <div class="kpi-top">
+                        <span class="micro-label" data-i18n="rankingTitle">Classifica ATP</span>
+                        <svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>
+                    </div>
+                    <p id="ranking-display" class="kpi-value">#1</p>
+                    <p class="kpi-foot" data-i18n="rankingSub">Singolare maschile</p>
+                </article>
+
+                <article class="kpi-card kpi-gold">
+                    <div class="kpi-top">
+                        <span class="micro-label" data-i18n="titlesYTD">Titoli YTD</span>
+                        <svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4a2 2 0 01-2-2V5h4m12 4h2a2 2 0 002-2V5h-4M6 4h12v5a6 6 0 01-12 0V4zM12 15v5m-4 0h8"/></svg>
+                    </div>
+                    <p id="titles-ytd-display" class="kpi-value text-gold">0</p>
+                    <p id="titles-ytd-sub" class="kpi-foot" data-i18n="titlesSub">Stagione in corso</p>
+                </article>
+
+                <article class="kpi-card kpi-green">
+                    <div class="kpi-top">
+                        <span class="micro-label" data-i18n="winLossTitle">Vittorie / Sconfitte</span>
+                        <svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <p id="win-loss-display" class="kpi-value">0 - 0</p>
+                    <p id="win-pct-display" class="kpi-foot mono">0.0% win rate</p>
+                </article>
+
+                <article class="kpi-card kpi-blue">
+                    <div class="kpi-top">
+                        <span class="micro-label" data-i18n="pointsTitle">Punti ATP</span>
+                        <svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>
+                    </div>
+                    <p id="total-points-display" class="kpi-value">0</p>
+                    <p id="points-delta-sub" class="kpi-foot mono">Live ranking</p>
+                </article>
+
+                <article class="kpi-card kpi-slate">
+                    <div class="kpi-top">
+                        <span class="micro-label" data-i18n="streakTitle">Striscia Attuale</span>
+                        <svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.2-3 6.2-3 10a3 3 0 006 0c0-1.5-.6-2.7-1-3.5 2.5 1.3 4 3.8 4 6.5a6 6 0 11-12 0c0-4.2 3.2-7.8 6-13z"/></svg>
+                    </div>
+                    <p id="current-streak-display" class="kpi-value">0</p>
+                    <p class="kpi-foot" data-i18n="streakSub">Vittorie consecutive</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- INJURY & RECOVERY TRACKER -->
+        <section id="injury" class="scroll-anchor injury-section" aria-labelledby="injury-title">
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker injury-kicker" data-i18n="injuryKicker">Bollettino Medico</p>
+                    <h2 id="injury-title" data-i18n="injurySectionTitle">Stato Infortunio e Recupero</h2>
+                </div>
+                <span id="injury-status-pill" class="pill-amber" data-i18n="injuryActiveBadge">Recupero in corso</span>
+            </div>
+
+            <div class="injury-grid">
+                <article class="surface-card injury-main-card">
+                    <div class="card-head">
+                        <div>
+                            <p class="micro-label injury-text" data-i18n="injuryClinicalLabel">Quadro Clinico</p>
+                            <h3 id="injury-card-title" class="card-title-lg">Intervento alla bandelletta ileotibiale del ginocchio</h3>
+                        </div>
+                        <span class="medical-icon-box" aria-hidden="true">
+                            <svg class="ico-lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                        </span>
+                    </div>
+                    <p id="injury-card-subtitle" class="injury-desc">Recupero post-operatorio in corso. Stop previsto per diversi mesi.</p>
+
+                    <div class="injury-meta-grid">
+                        <div class="injury-meta-cell">
+                            <span class="micro-label" data-i18n="injuryReturnLabel">Rientro Stimato</span>
+                            <strong id="injury-expected-return">Da definire</strong>
+                        </div>
+                        <div class="injury-meta-cell">
+                            <span class="micro-label" data-i18n="injurySurgeryDate">Data Intervento</span>
+                            <strong id="injury-surgery-date" class="mono">Da inserire</strong>
+                        </div>
+                    </div>
+
+                    <p id="injury-note-text" class="micro-note">Aggiorna questa sezione modificando l'oggetto injury in data/data.json.</p>
+                </article>
+
+                <article class="surface-card">
+                    <div class="card-head">
+                        <div>
+                            <p class="micro-label" data-i18n="injuryTimelineLabel">Fasi del Recupero</p>
+                            <p class="card-sub" data-i18n="injuryTimelineSub">Progressione riabilitativa</p>
+                        </div>
+                    </div>
+                    <ol id="injury-phases-list" class="phase-list"></ol>
+                </article>
+
+                <article class="surface-card injury-impact-card">
+                    <div class="card-head">
+                        <div>
+                            <p class="micro-label" data-i18n="injuryImpactLabel">Impatto Stagionale</p>
+                            <p class="card-sub" data-i18n="injuryImpactSub">Calcolato dai dati attuali</p>
+                        </div>
+                    </div>
+                    <div class="impact-metrics">
+                        <div class="impact-box">
+                            <span class="micro-label" data-i18n="injurySkippedEvents">Tornei Saltati (Roadmap)</span>
+                            <strong id="injury-skipped-count" class="impact-val">0</strong>
+                        </div>
+                        <div class="impact-box">
+                            <span class="micro-label" data-i18n="injuryPointsAtRisk">Punti in Difesa a 0 pt</span>
+                            <strong id="injury-points-risk" class="impact-val text-amber">0</strong>
+                        </div>
+                    </div>
+                    <div id="injury-skipped-chips" class="skipped-chips"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- GOLDEN MASTERS + RACE TO TURIN -->
+        <section class="highlight-split" aria-label="Traguardi e Race to Turin">
+            <article class="golden-card">
+                <div class="golden-icon-wrap" aria-hidden="true">
+                    <svg class="ico-xl" viewBox="0 0 24 24"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>
+                </div>
+                <div class="golden-copy">
+                    <p class="golden-kicker" data-i18n="goldenTag">Impresa Storica</p>
                     <h2 class="golden-title" data-i18n="goldenMastersTitle">Career Golden Masters</h2>
-                    <p class="golden-sub" data-i18n="goldenMastersSub">All 9 ATP Masters 1000 Titles Conquered</p>
+                    <p class="golden-sub" data-i18n="goldenMastersSub">Tutti e 9 i titoli ATP Masters 1000 conquistati</p>
                 </div>
-                <div class="golden-mark hidden sm:block" aria-hidden="true">🏆</div>
-            </div>
-        </section>
+            </article>
 
-        <section id="race" aria-labelledby="race-title">
-            <div class="card glass race-card">
-                <div class="race-heading">
+            <article id="race" class="surface-card race-card">
+                <div class="race-top">
                     <div>
-                        <p id="race-title" class="label-xs text-fox-blue dark:text-blue-400" data-i18n="raceToTurin">Race to Turin</p>
-                        <div class="flex items-end gap-2 mt-1">
-                            <span id="race-points-display" class="stat-value">0</span>
-                            <span class="text-sm text-muted font-semibold mb-1" id="race-qualifier-label">/ 7730 pts</span>
+                        <p class="micro-label race-blue" data-i18n="raceToTurin">Race to Turin</p>
+                        <div class="race-score-row">
+                            <span id="race-points-display" class="race-pts">0</span>
+                            <span id="race-qualifier-label" class="race-limit mono">/ 7,730 pts</span>
                         </div>
                     </div>
-                    <div class="text-right">
-                        <span id="race-pct-display" class="font-black text-xl">0%</span>
-                        <p id="race-status" class="label-xs mt-1 text-muted">Qualifying…</p>
+                    <div class="race-right">
+                        <span id="race-pct-display" class="race-pct">0%</span>
+                        <p id="race-status" class="race-badge-status">In corso...</p>
                     </div>
                 </div>
-                <div class="race-bar-track" aria-hidden="true"><div id="bar-race" class="race-bar-fill" style="width:0%"></div></div>
-                <div class="race-meta">
-                    <span><span data-i18n="qualificationLine">Qualification line</span>: <strong id="race-line-value">7,730</strong></span>
-                    <span id="race-delta">—</span>
+                <div class="progress-track" aria-hidden="true">
+                    <div id="bar-race" class="progress-fill" style="width:0%"></div>
                 </div>
-            </div>
+                <div class="race-foot">
+                    <span><span data-i18n="qualificationLine">Soglia qualificazione</span>: <strong id="race-line-value" class="mono">7,730</strong></span>
+                    <span id="race-delta" class="mono">TBD</span>
+                </div>
+            </article>
         </section>
 
+        <!-- PERFORMANCE -->
         <section id="performance" class="scroll-anchor" aria-labelledby="performance-title">
-            <div class="section-header">
-                <h2 id="performance-title" data-i18n="performanceTitle">Performance</h2>
-                <span class="section-sub" data-i18n="seasonStats">Season snapshot</span>
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker" data-i18n="perfKicker">Analisi Tecnica</p>
+                    <h2 id="performance-title" data-i18n="performanceTitle">Prestazioni</h2>
+                </div>
+                <span class="section-meta" data-i18n="seasonStats">Snapshot stagionale</span>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 flex flex-col">
-                    <div class="card glass p-5 md:p-6 flex-grow accent-border">
-                        <div class="section-card-title">
-                            <div>
-                                <p class="label-xs text-fox-orange" data-i18n="foxStats">The Fox Stats</p>
-                                <p class="card-caption" data-i18n="foxStatsSub">Key serve and return percentages</p>
-                            </div>
-                        </div>
-                        <div id="radar-container" class="w-full max-w-sm aspect-square mx-auto mt-3">
-                            <canvas id="radarChart" aria-label="Fox tennis performance radar chart"></canvas>
-                        </div>
-                        <div id="performance-stat-grid" class="performance-grid"></div>
-                    </div>
-                </div>
-                <div class="lg:col-span-3 flex flex-col">
-                    <div class="card glass p-5 md:p-6 flex-grow accent-border">
-                        <div class="section-card-title">
-                            <div>
-                                <p class="label-xs text-fox-blue" data-i18n="surfaceMastery">Surface Mastery</p>
-                                <p class="card-caption" data-i18n="surfaceSub">Wins by court type</p>
-                            </div>
-                        </div>
-                        <div id="doughnut-container" class="relative aspect-square max-w-[290px] mx-auto mt-3">
-                            <canvas id="doughnutChart" aria-label="Wins by surface doughnut chart"></canvas>
-                            <div id="doughnut-center-text" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                <span id="total-wins-center" class="font-black text-4xl" style="font-family:'Barlow Condensed',sans-serif;">0</span>
-                                <span class="label-xs text-muted mt-1" data-i18n="winsYTD">Wins YTD</span>
-                            </div>
-                        </div>
-                        <div id="surface-stat-list" class="surface-stat-list"></div>
-                    </div>
-                </div>
-                <div class="lg:col-span-4 flex flex-col">
-                    <div class="card glass p-5 md:p-6 flex-grow accent-border">
-                        <div class="section-card-title">
-                            <div>
-                                <p class="label-xs text-slate-500 dark:text-slate-400" data-i18n="bioTitle">Identity Card</p>
-                                <p class="card-caption" data-i18n="bioSub">Player profile</p>
-                            </div>
-                        </div>
-                        <div class="bio-grid mt-5">
-                            <div class="bio-cell"><p class="label-xs text-muted" data-i18n="bioHeight">Height</p><p id="bio-height" class="bio-value">—</p></div>
-                            <div class="bio-cell"><p class="label-xs text-muted" data-i18n="bioWeight">Weight</p><p id="bio-weight" class="bio-value">—</p></div>
-                            <div class="bio-cell"><p class="label-xs text-muted" data-i18n="bioPlays">Plays</p><p id="bio-plays" class="bio-value small">—</p></div>
-                            <div class="bio-cell"><p class="label-xs text-muted" data-i18n="bioPro">Pro Since</p><p id="bio-pro" class="bio-value">—</p></div>
-                            <div class="bio-cell wide"><p class="label-xs text-muted" data-i18n="bioCoaches">Coaching Team</p><p id="bio-coach" class="bio-value small">—</p></div>
-                            <div class="bio-cell wide"><p class="label-xs text-muted" data-i18n="birthplace">Birthplace</p><p id="bio-birthplace" class="bio-value small">—</p></div>
+
+            <div class="perf-grid">
+                <article class="surface-card perf-radar">
+                    <div class="card-head">
+                        <div>
+                            <p class="micro-label text-orange" data-i18n="foxStats">The Fox Stats</p>
+                            <p class="card-sub" data-i18n="foxStatsSub">Percentuali chiave al servizio e in risposta</p>
                         </div>
                     </div>
-                </div>
+                    <div class="radar-box">
+                        <canvas id="radarChart" aria-label="Grafico radar delle prestazioni"></canvas>
+                    </div>
+                    <div id="performance-stat-grid" class="mini-stat-grid"></div>
+                </article>
+
+                <article class="surface-card perf-surface">
+                    <div class="card-head">
+                        <div>
+                            <p class="micro-label race-blue" data-i18n="surfaceMastery">Vittorie per Superficie</p>
+                            <p class="card-sub" data-i18n="surfaceSub">Ripartizione vittorie YTD</p>
+                        </div>
+                    </div>
+                    <div class="doughnut-box">
+                        <canvas id="doughnutChart" aria-label="Grafico vittorie per superficie"></canvas>
+                        <div class="doughnut-center" aria-hidden="true">
+                            <span id="total-wins-center" class="doughnut-total">0</span>
+                            <span class="micro-label" data-i18n="winsYTD">Vittorie YTD</span>
+                        </div>
+                    </div>
+                    <div id="surface-stat-list" class="surface-list"></div>
+                </article>
+
+                <article class="surface-card perf-bio">
+                    <div class="card-head">
+                        <div>
+                            <p class="micro-label" data-i18n="bioTitle">Carta d'Identita</p>
+                            <p class="card-sub" data-i18n="bioSub">Profilo ufficiale ATP</p>
+                        </div>
+                        <span class="country-pill">ITA</span>
+                    </div>
+                    <div class="bio-grid">
+                        <div class="bio-cell">
+                            <span class="micro-label" data-i18n="bioHeight">Altezza</span>
+                            <p id="bio-height" class="bio-val">TBD</p>
+                        </div>
+                        <div class="bio-cell">
+                            <span class="micro-label" data-i18n="bioWeight">Peso</span>
+                            <p id="bio-weight" class="bio-val">TBD</p>
+                        </div>
+                        <div class="bio-cell">
+                            <span class="micro-label" data-i18n="bioPlays">Mano</span>
+                            <p id="bio-plays" class="bio-val bio-val-sm">TBD</p>
+                        </div>
+                        <div class="bio-cell">
+                            <span class="micro-label" data-i18n="bioPro">Pro dal</span>
+                            <p id="bio-pro" class="bio-val">TBD</p>
+                        </div>
+                        <div class="bio-cell bio-wide">
+                            <span class="micro-label" data-i18n="bioCoaches">Team Tecnico</span>
+                            <p id="bio-coach" class="bio-val bio-val-sm">TBD</p>
+                        </div>
+                        <div class="bio-cell bio-wide">
+                            <span class="micro-label" data-i18n="birthplace">Luogo di nascita</span>
+                            <p id="bio-birthplace" class="bio-val bio-val-sm">TBD</p>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
+        <!-- ROADMAP -->
         <section id="roadmap" class="scroll-anchor" aria-labelledby="roadmap-title">
-            <div class="section-header">
-                <h2 id="roadmap-title" data-i18n="roadmapTitle">Roadmap</h2>
-                <span class="section-sub" data-i18n="majorEvents">Next Major Events</span>
-            </div>
-            <div class="card glass p-5 md:p-8 accent-border">
-                <div class="roadmap-wrapper">
-                    <div class="roadmap-line" aria-hidden="true"></div>
-                    <div id="roadmap-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4 relative z-10"></div>
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker" data-i18n="roadmapKicker">ATP Calendar</p>
+                    <h2 id="roadmap-title" data-i18n="roadmapTitle">Calendario</h2>
                 </div>
+                <span class="section-meta" data-i18n="majorEvents">Prossimi Grandi Eventi</span>
+            </div>
+
+            <div class="surface-card roadmap-card">
+                <div class="roadmap-rail" aria-hidden="true"></div>
+                <div id="roadmap-container" class="roadmap-grid"></div>
             </div>
         </section>
 
+        <!-- HISTORY -->
         <section id="history" class="scroll-anchor" aria-labelledby="history-title">
-            <div class="section-header">
-                <h2 id="history-title" data-i18n="historyTitle">Match & Points History</h2>
-                <span class="section-sub" data-i18n="historySub">Recent results and season movement</span>
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker" data-i18n="historyKicker">Match Log & Ranking</p>
+                    <h2 id="history-title" data-i18n="historyTitle">Storico Partite e Punti</h2>
+                </div>
+                <span class="section-meta" data-i18n="historySub">Risultati recenti e andamento ATP</span>
             </div>
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-                <div class="xl:col-span-5 card glass p-5 md:p-6 accent-border">
-                    <div class="section-card-title">
+
+            <div class="history-grid">
+                <article class="surface-card history-matches">
+                    <div class="card-head card-head-wrap">
                         <div>
-                            <p class="label-xs text-fox-green" data-i18n="recentMatches">Recent Matches</p>
-                            <p class="card-caption" data-i18n="recentMatchesSub">Latest recorded results</p>
+                            <p class="micro-label text-green" data-i18n="recentMatches">Partite Recenti</p>
+                            <p class="card-sub" data-i18n="recentMatchesSub">Ultimi risultati registrati</p>
                         </div>
-                        <div class="filter-group" role="group" aria-label="Match filter">
-                            <button class="filter-btn active" data-match-filter="all" type="button" data-i18n="all">All</button>
-                            <button class="filter-btn" data-match-filter="win" type="button" data-i18n="filterWin">W</button>
-                            <button class="filter-btn" data-match-filter="loss" type="button" data-i18n="filterLoss">L</button>
+                        <div class="seg-group" role="group" aria-label="Filtro partite">
+                            <button class="seg-btn active" data-match-filter="all" type="button" data-i18n="all">Tutti</button>
+                            <button class="seg-btn" data-match-filter="win" type="button" data-i18n="filterWin">V</button>
+                            <button class="seg-btn" data-match-filter="loss" type="button" data-i18n="filterLoss">S</button>
                         </div>
                     </div>
-                    <div id="match-history-list" class="match-list mt-5"></div>
-                </div>
-                <div class="xl:col-span-7 card glass p-5 md:p-6 accent-border">
-                    <div class="section-card-title">
+                    <div id="match-history-list" class="match-list"></div>
+                </article>
+
+                <article class="surface-card history-chart">
+                    <div class="card-head card-head-wrap">
                         <div>
-                            <p class="label-xs text-fox-orange" data-i18n="pointsEvolution">Points Evolution</p>
-                            <p class="card-caption" data-i18n="pointsEvolutionSub">Tournament movement and saved history</p>
+                            <p class="micro-label text-orange" data-i18n="pointsEvolution">Evoluzione Punti</p>
+                            <p class="card-sub" data-i18n="pointsEvolutionSub">Storico reale, stagionale e variazione netta</p>
                         </div>
-                        <div class="filter-group" role="group" aria-label="Points chart mode">
-                            <button class="filter-btn active" data-chart-mode="season" type="button" data-i18n="season">Season</button>
-                            <button class="filter-btn" data-chart-mode="net" type="button" data-i18n="net">Net</button>
+                        <div class="seg-group" role="group" aria-label="Modalita grafico punti">
+                            <button class="seg-btn active" data-chart-mode="history" type="button" data-i18n="modeHistory">Storico</button>
+                            <button class="seg-btn" data-chart-mode="season" type="button" data-i18n="season">Stagione</button>
+                            <button class="seg-btn" data-chart-mode="net" type="button" data-i18n="net">Netto</button>
                         </div>
                     </div>
-                    <div class="chart-wrap">
-                        <canvas id="pointsChart" aria-label="ATP points evolution chart"></canvas>
+
+                    <div id="points-kpi-strip" class="points-kpi-strip"></div>
+
+                    <div class="line-chart-box">
+                        <canvas id="pointsChart" aria-label="Grafico evoluzione punti ATP"></canvas>
                     </div>
-                    <div id="points-history-note" class="chart-note"></div>
-                </div>
+                    <p id="points-history-note" class="micro-note"></p>
+                </article>
             </div>
         </section>
 
+        <!-- TROPHY CABINET -->
         <section id="trophies" class="scroll-anchor" aria-labelledby="trophies-title">
-            <div class="section-header">
-                <h2 id="trophies-title" data-i18n="trophyCabinet">Trophy Cabinet</h2>
-                <span id="trophy-count" class="section-sub"></span>
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker" data-i18n="trophiesKicker">Palmares</p>
+                    <h2 id="trophies-title" data-i18n="trophyCabinet">Bacheca Trofei</h2>
+                </div>
+                <span id="trophy-count" class="section-meta"></span>
             </div>
-            <div class="trophy-toolbar">
-                <div id="trophy-filters" class="filter-group" role="group" aria-label="Trophy filter"></div>
+
+            <div class="toolbar-row">
+                <div id="trophy-filters" class="seg-group" role="group" aria-label="Filtro trofei"></div>
             </div>
-            <div id="trophy-cabinet" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+            <div id="trophy-cabinet" class="trophy-grid"></div>
         </section>
 
+        <!-- RIVALRIES -->
         <section id="rivalries" class="scroll-anchor" aria-labelledby="rivalries-title">
-            <div class="section-header">
-                <h2 id="rivalries-title" data-i18n="rivalries">Epic Rivalries</h2>
-                <span class="section-sub" data-i18n="h2hSub">Head-to-head snapshot</span>
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker" data-i18n="h2hKicker">Head to Head</p>
+                    <h2 id="rivalries-title" data-i18n="rivalries">Rivalita</h2>
+                </div>
+                <span class="section-meta" data-i18n="h2hSub">Bilancio diretto</span>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                <div id="h2h-container" class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-                <div id="special-h2h-container" class="flex flex-col gap-4">
-                    <div class="special-h2h-card pigeon">
+
+            <div class="h2h-layout">
+                <div id="h2h-container" class="h2h-rivals"></div>
+                <div class="h2h-specials">
+                    <article class="special-card special-good">
                         <div>
-                            <p class="label-xs text-green-500 dark:text-green-400" data-i18n="pigeon">Best H2H</p>
-                            <p id="pigeon-name" class="font-bold text-sm mt-1">Loading…</p>
-                            <p id="pigeon-detail" class="special-detail">—</p>
+                            <p class="micro-label text-green" data-i18n="pigeon">Miglior H2H</p>
+                            <p id="pigeon-name" class="special-name">Caricamento...</p>
+                            <p id="pigeon-detail" class="special-detail">TBD</p>
                         </div>
-                        <span id="pigeon-score" class="font-black text-xl text-green-600 dark:text-green-300 whitespace-nowrap" style="font-family:'Barlow Condensed',sans-serif;">0–0</span>
-                    </div>
-                    <div class="special-h2h-card nemesis">
+                        <span id="pigeon-score" class="special-score text-green">0 - 0</span>
+                    </article>
+
+                    <article class="special-card special-bad">
                         <div>
-                            <p class="label-xs text-red-500 dark:text-red-400" data-i18n="nemesis">Worst H2H</p>
-                            <p id="nemesis-name" class="font-bold text-sm mt-1">Loading…</p>
-                            <p id="nemesis-detail" class="special-detail">—</p>
+                            <p class="micro-label text-red" data-i18n="nemesis">Peggior H2H</p>
+                            <p id="nemesis-name" class="special-name">Caricamento...</p>
+                            <p id="nemesis-detail" class="special-detail">TBD</p>
                         </div>
-                        <span id="nemesis-score" class="font-black text-xl text-red-600 dark:text-red-400 whitespace-nowrap" style="font-family:'Barlow Condensed',sans-serif;">0–0</span>
-                    </div>
+                        <span id="nemesis-score" class="special-score text-red">0 - 0</span>
+                    </article>
                 </div>
             </div>
-            <p class="section-note" data-i18n="h2hMethod">Best / worst H2H is calculated from the win-loss differential against the tracked rivals.</p>
+            <p class="micro-note" data-i18n="h2hMethod">Il miglior e peggior H2H derivano dal differenziale tra vittorie e sconfitte contro i rivali monitorati.</p>
         </section>
 
+        <!-- TOURNAMENTS BREAKDOWN -->
         <section id="tournaments" class="scroll-anchor" aria-labelledby="tournaments-title">
-            <div class="section-header">
-                <h2 id="tournaments-title" data-i18n="tournaments">Tournament Breakdown</h2>
-                <span class="section-sub" data-i18n="tournamentsSub">Defending vs earned points</span>
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker" data-i18n="tournKicker">Points Ledger</p>
+                    <h2 id="tournaments-title" data-i18n="tournaments">Dettaglio Tornei</h2>
+                </div>
+                <span class="section-meta" data-i18n="tournamentsSub">Punti da difendere vs guadagnati</span>
             </div>
-            <div class="card glass overflow-hidden accent-border">
-                <div class="overflow-x-auto w-full">
+
+            <div class="toolbar-row">
+                <div class="seg-group" role="group" aria-label="Filtro tornei">
+                    <button class="seg-btn active" data-tourn-filter="all" type="button" data-i18n="all">Tutti</button>
+                    <button class="seg-btn" data-tourn-filter="positive" type="button" data-i18n="filterPositive">Saldo +</button>
+                    <button class="seg-btn" data-tourn-filter="negative" type="button" data-i18n="filterNegative">Saldo -</button>
+                    <button class="seg-btn" data-tourn-filter="zero" type="button" data-i18n="filterZero">0 pt</button>
+                </div>
+            </div>
+
+            <div class="surface-card table-card">
+                <div class="table-scroll">
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th class="th-tournament" data-i18n="tournHeader">Tournament</th>
-                                <th class="text-center th-defending" data-i18n="defendingHeader">Defending</th>
-                                <th class="text-center th-earned" data-i18n="earnedHeader">Earned</th>
-                                <th class="text-center th-net" data-i18n="netDiffHeader">Net Diff</th>
+                                <th class="th-left" data-i18n="tournHeader">Torneo</th>
+                                <th class="th-center th-defending" data-i18n="defendingHeader">Da Difendere</th>
+                                <th class="th-center th-earned" data-i18n="earnedHeader">Guadagnati</th>
+                                <th class="th-center th-net" data-i18n="netDiffHeader">Differenza</th>
                             </tr>
                         </thead>
                         <tbody id="tournament-data"></tbody>
+                        <tfoot id="tournament-foot"></tfoot>
                     </table>
                 </div>
             </div>
         </section>
 
-        <section class="footer-note card glass">
+        <!-- SOURCE & CACHE INFO -->
+        <section class="surface-card source-strip" aria-label="Informazioni dati">
             <div>
-                <p class="label-xs text-muted" data-i18n="dataSource">Data source</p>
-                <p class="font-bold mt-1">Tennis API via RapidAPI</p>
+                <p class="micro-label" data-i18n="dataSource">Fonte dei dati</p>
+                <p class="source-val">Tennis API via RapidAPI</p>
             </div>
-            <div class="text-right">
-                <p class="label-xs text-muted" data-i18n="cacheNote">Last cached snapshot</p>
-                <p id="footer-updated" class="font-bold mt-1">—</p>
+            <div class="source-right">
+                <p class="micro-label" data-i18n="cacheNote">Ultimo snapshot salvato</p>
+                <p id="footer-updated" class="source-val mono">TBD</p>
             </div>
         </section>
     </main>
 
-    <footer class="bg-fox-black/95 border-t border-white/[0.06] text-slate-500 py-7 text-center mt-8">
-        <p class="label-xs tracking-widest" data-i18n="footerText">Sinner Tracker 2026 — Unofficial Fan Dashboard</p>
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <p class="micro-label" data-i18n="footerText">Sinner Tracker 2026 | Dashboard Non Ufficiale</p>
+            <p class="footer-sec">
+                <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n="securityNote">Solo dati statici lato client</span>
+            </p>
+        </div>
     </footer>
 
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.warn));
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
         }
     </script>
     <script src="scripts/script.js"></script>
